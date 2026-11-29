@@ -12,35 +12,9 @@ let
   jellyfinGid = 1000;
 in
 {
-  services.nfs.server = {
-    enable = true;
-    exports = ''
-      /export/games       192.168.178.0/24(rw,no_subtree_check,all_squash,anonuid=${toString userUid},anongid=${toString userGid})
-      /export/jellyfin    192.168.178.0/24(rw,no_subtree_check,all_squash,anonuid=${toString jellyfinUid},anongid=${toString jellyfinGid})
-      /export/users/tom   192.168.178.0/24(rw,no_subtree_check,all_squash,anonuid=${toString userUid},anongid=${toString userGid})
-    '';
-    lockdPort = 4001;
-    mountdPort = 4002;
-    statdPort = 4000;
-  };
-
   networking.firewall.allowedTCPPorts = [
-    111
-    2049
-    4000
-    4001
-    4002
-
     25565
     25566
-  ];
-
-  networking.firewall.allowedUDPPorts = [
-    111
-    2049
-    4000
-    4001
-    4002
   ];
 
   users.groups.jellyfin.gid = jellyfinGid;
@@ -195,6 +169,47 @@ in
               enable = true;
               openFirewall = true;
             };
+          };
+        };
+      };
+      nfs = {
+        server = {
+          systemModule = {
+            enable = true;
+            enableV3 = true;
+            openFirewall = true;
+            exports = {
+              "/export/games" = {
+                "192.168.178.0/24" = {
+                  rw = true;
+                  no_subtree_check = true;
+                  all_squash = true;
+                  anonuid = userUid;
+                  anongid = userGid;
+                };
+              };
+              "/export/jellyfin" = {
+                "192.168.178.0/24" = {
+                  rw = true;
+                  no_subtree_check = true;
+                  all_squash = true;
+                  anonuid = jellyfinUid;
+                  anongid = jellyfinGid;
+                };
+              };
+              "/export/users/tom" = {
+                "192.168.178.0/24" = {
+                  rw = true;
+                  no_subtree_check = true;
+                  all_squash = true;
+                  anonuid = userUid;
+                  anongid = userGid;
+                };
+              };
+            };
+            lockdPort = 4001;
+            mountdPort = 4002;
+            statdPort = 4000;
           };
         };
       };
