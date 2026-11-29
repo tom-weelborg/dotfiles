@@ -12,21 +12,6 @@ let
   jellyfinGid = 1000;
 in
 {
-  services.caddy = {
-    enable = true;
-    virtualHosts = {
-      "weelb.org".extraConfig = ''
-        rewrite * /weelb.org{uri}
-        reverse_proxy https://tom-weelborg.github.io {
-          header_up Host tom-weelborg.github.io
-        }
-      '';
-      "media.weelb.org".extraConfig = ''
-        reverse_proxy 127.0.0.1:8096
-      '';
-    };
-  };
-
   services.nfs.server = {
     enable = true;
     exports = ''
@@ -40,9 +25,6 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [
-    80
-    443
-
     111
     2049
     4000
@@ -166,6 +148,27 @@ in
 
   modules = {
     programs = {
+      caddy = {
+        systemModule = {
+          enable = true;
+          openFirewall = true;
+          virtualHosts = {
+            "weelb.org" = {
+              extraConfig = ''
+                rewrite * /weelb.org{uri}
+                reverse_proxy https://tom-weelborg.github.io {
+                  header_up Host tom-weelborg.github.io
+                }
+              '';
+            };
+            "media.weelb.org" = {
+              extraConfig = ''
+                reverse_proxy 127.0.0.1:8096
+              '';
+            };
+          };
+        };
+      };
       development = {
         docker = {
           systemModule = {
