@@ -64,6 +64,9 @@ in
       nix = {
         systemModule = {
           access-tokens-path = config.sops.secrets.access-tokens.path;
+          gc = {
+            automatic = true;
+          };
         };
       };
       printing = {
