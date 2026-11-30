@@ -13,6 +13,29 @@ in
 
   modules = {
     programs = {
+      nfs = {
+        client = {
+          systemModule = {
+            enable = true;
+            imports = {
+              "/mnt/nas-data/documents" = {
+                device = "192.168.178.94:/export/users/tom";
+                options = {
+                  noauto = true;
+                  "x-systemd.automount" = true;
+                };
+              };
+              "/mnt/nas-data/jellyfin" = {
+                device = "192.168.178.94:/export/jellyfin";
+                options = {
+                  noauto = true;
+                  "x-systemd.automount" = true;
+                };
+              };
+            };
+          };
+        };
+      };
       shells = {
         bash = {
           systemModule = {
