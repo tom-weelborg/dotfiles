@@ -18,12 +18,33 @@ mkModule
             "flakes"
           ];
         };
+        gc = {
+          automatic = lib.mkEnableOption "automatic garbage collection";
+          dates = lib.mkOption {
+            type = lib.types.either lib.types.str (lib.types.listOf lib.types.str);
+            default = "weekly";
+          };
+          options = lib.mkOption {
+            type = lib.types.str;
+            default = "--delete-older-than 7d";
+          };
+        };
       };
       mkConfig = { cfg }:
         lib.mkMerge [
           {
-            nix.settings = {
-              experimental-features = cfg.experimental-features;
+            nix = {
+              settings = {
+                experimental-features = cfg.experimental-features;
+              };
+              gc = {
+                inherit
+                  (cfg.gc)
+                  automatic
+                  dates
+                  options
+                  ;
+              };
             };
           }
           (lib.mkIf (cfg.access-tokens-path != null) {
