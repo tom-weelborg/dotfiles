@@ -170,7 +170,7 @@
                   "audacity.desktop"
                   "org.shotcut.Shotcut.desktop"
                   "obsidian.desktop"
-                  "idea.desktop"
+                  "intellij-idea.desktop"
                   "codium.desktop"
                   "spotify.desktop"
                   "discord.desktop"

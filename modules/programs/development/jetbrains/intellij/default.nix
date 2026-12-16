@@ -18,7 +18,7 @@ mkModule
         lib.mkIf cfg.enable
         {
           environment.systemPackages = [
-            pkgs.jetbrains.idea
+            pkgs.intellij-idea
           ];
         };
     };
@@ -30,7 +30,7 @@ mkModule
         lib.mkIf cfg.enable
         {
           users.users.${username}.packages = [
-            pkgs.jetbrains.idea
+            pkgs.intellij-idea
           ];
         };
     };
@@ -49,7 +49,7 @@ mkModule
         lib.mkIf cfg.enable
         {
           home.packages = [
-            pkgs.jetbrains.idea
+            pkgs.intellij-idea
           ];
 
           home.activation.intellijVmOptions =

@@ -259,7 +259,7 @@
                   "teams-for-linux.desktop"
                   "info.mumble.Mumble.desktop"
                   "ruumble-client.desktop"
-                  "idea.desktop"
+                  "intellij-idea.desktop"
                   "codium.desktop"
                   "obsidian.desktop"
                 ];
