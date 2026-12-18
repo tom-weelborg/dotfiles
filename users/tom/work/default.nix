@@ -261,7 +261,7 @@
                   "ruumble-client.desktop"
                   "intellij-idea.desktop"
                   "codium.desktop"
-                  "obsidian.desktop"
+                  "md.obsidian.Obsidian.desktop"
                 ];
                 gnomeExtensions = with pkgs.gnomeExtensions; [
                   arcmenu

@@ -169,7 +169,7 @@
                   "com.obsproject.Studio.desktop"
                   "audacity.desktop"
                   "org.shotcut.Shotcut.desktop"
-                  "obsidian.desktop"
+                  "md.obsidian.Obsidian.desktop"
                   "intellij-idea.desktop"
                   "codium.desktop"
                   "spotify.desktop"
