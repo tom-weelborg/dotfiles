@@ -113,6 +113,10 @@ in
 
   users.users.root.openssh.authorizedKeys.keys = authorizedSshKeys;
 
+  userConfig = {
+    tom = "server";
+  };
+
   modules = {
     programs = {
       caddy = {
