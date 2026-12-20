@@ -113,6 +113,8 @@ in
 
   users.users.root.openssh.authorizedKeys.keys = authorizedSshKeys;
 
+  users.users.tom.openssh.authorizedKeys.keys = authorizedSshKeys;
+
   userConfig = {
     tom = "server";
   };
