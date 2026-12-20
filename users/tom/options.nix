@@ -1,3 +1,4 @@
+{ ... }:
 {
   isNormalUser = true;
   displayname = "Tom";

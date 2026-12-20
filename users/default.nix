@@ -21,7 +21,7 @@
               (profileName:
                 lib.mkIf (config.userConfig.${username} == profileName) (
                   let
-                    profileConfig = import (./. + "/${username}/${profileName}");
+                    profileConfig = import (./. + "/${username}/${profileName}") args;
                   in
                   {
                     users.users.${username} = {
@@ -31,7 +31,7 @@
                     };
                   }
                   //
-                  profileConfig.configFunction username args
+                  profileConfig.configFunction username
                 )
               )
               profiles

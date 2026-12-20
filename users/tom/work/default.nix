@@ -1,7 +1,8 @@
+{ config, lib, pkgs, ... }@args:
 {
-  options = import ../options.nix;
+  options = import ../options.nix args;
 
-  configFunction = username: { config, lib, pkgs, ... }: {
+  configFunction = username: {
     modules = {
       programs = {
         browser-utils = {
