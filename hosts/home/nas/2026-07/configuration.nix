@@ -201,8 +201,8 @@ in
                   rw = true;
                   no_subtree_check = true;
                   all_squash = true;
-                  anonuid = userUid;
-                  anongid = userGid;
+                  anonuid = config.users.users.tom.uid;
+                  anongid = config.users.groups.tom.gid;
                 };
               };
             };
