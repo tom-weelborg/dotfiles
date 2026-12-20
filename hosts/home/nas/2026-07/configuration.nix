@@ -7,17 +7,12 @@ let
 
   userUid = 0;
   userGid = 0;
-
-  jellyfinUid = 993;
-  jellyfinGid = 1000;
 in
 {
   networking.firewall.allowedTCPPorts = [
     25565
     25566
   ];
-
-  users.groups.jellyfin.gid = jellyfinGid;
 
   systemd = {
     network = {
@@ -191,8 +186,8 @@ in
                   rw = true;
                   no_subtree_check = true;
                   all_squash = true;
-                  anonuid = jellyfinUid;
-                  anongid = jellyfinGid;
+                  anonuid = config.modules.programs.media.jellyfin.server.systemModule.user.uid;
+                  anongid = config.modules.programs.media.jellyfin.server.systemModule.group.gid;
                 };
               };
               "/export/users/tom" = {
