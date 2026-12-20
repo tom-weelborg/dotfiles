@@ -24,11 +24,17 @@
                     profileConfig = import (./. + "/${username}/${profileName}") args;
                   in
                   {
-                    users.users.${username} = {
-                      uid = profileConfig.options.uid;
-                      isNormalUser = profileConfig.options.isNormalUser;
-                      description = profileConfig.options.displayname;
-                      extraGroups = profileConfig.options.extraGroups;
+                    users = {
+                      users.${username} = {
+                        uid = profileConfig.options.uid;
+                        isNormalUser = profileConfig.options.isNormalUser;
+                        description = profileConfig.options.displayname;
+                        group = username;
+                        extraGroups = profileConfig.options.extraGroups;
+                      };
+                      groups.${username} = {
+                        gid = profileConfig.options.uid;
+                      };
                     };
                   }
                   //
