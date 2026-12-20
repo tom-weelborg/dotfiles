@@ -1,12 +1,5 @@
 {
-  options = {
-    isNormalUser = true;
-    displayname = "Tom";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-  };
+  options = import ../options.nix;
 
   configFunction = username: { config, lib, pkgs, ... }: {
     modules = {
