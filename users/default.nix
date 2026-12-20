@@ -25,6 +25,7 @@
                   in
                   {
                     users.users.${username} = {
+                      uid = profileConfig.options.uid;
                       isNormalUser = profileConfig.options.isNormalUser;
                       description = profileConfig.options.displayname;
                       extraGroups = profileConfig.options.extraGroups;
