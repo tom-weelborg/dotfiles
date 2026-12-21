@@ -226,6 +226,12 @@ in
       ssh = {
         systemModule = {
           startAgent = true;
+          keys = [
+            {
+              host = "github.com";
+              identityFileName = "github";
+            }
+          ];
         };
       };
     };
