@@ -49,6 +49,7 @@ in
             {
               name = "nas";
               hostname = "192.168.178.94";
+              user = username;
             }
           ];
         };
