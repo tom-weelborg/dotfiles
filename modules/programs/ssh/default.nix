@@ -29,6 +29,45 @@ mkModule
           });
           default = [];
         };
+        keys = lib.mkOption {
+          type = lib.types.listOf (lib.types.submodule ({ config, ... }: {
+            options = {
+              host = lib.mkOption {
+                type = lib.types.str;
+              };
+              hostname = lib.mkOption {
+                type = lib.types.str;
+                default = config.host;
+              };
+              user = lib.mkOption {
+                type = lib.types.str;
+                default = "git";
+              };
+              identityFileDirectory = lib.mkOption {
+                type = lib.types.str;
+                default = "~/.ssh";
+              };
+              identityFileName = lib.mkOption {
+                type = lib.types.str;
+              };
+              identitiesOnly = lib.mkOption {
+                type = lib.types.enum [
+                  "yes"
+                  "no"
+                ];
+                default = "yes";
+              };
+              addKeysToAgent = lib.mkOption {
+                type = lib.types.enum [
+                  "yes"
+                  "no"
+                ];
+                default = "yes";
+              };
+            };
+          }));
+          default = [];
+        };
       };
       mkConfig = { cfg }:
         let
@@ -45,11 +84,31 @@ mkModule
                 '')
                 hosts
               );
+
+          mapKeys = keys:
+            builtins.foldl'
+              (acc: elem: acc + "\n\n" + elem)
+              ""
+              (builtins.map
+                (key: ''
+                  Host ${key.host}
+                    Hostname ${key.hostname}
+                    User ${key.user}
+                    IdentityFile ${key.identityFileDirectory}/${key.identityFileName}
+                    IdentitiesOnly ${key.identitiesOnly}
+                    AddKeysToAgent ${key.addKeysToAgent}
+                '')
+                keys
+              );
         in
         {
           programs.ssh = {
             startAgent = cfg.startAgent;
-            extraConfig = mapHosts cfg.hosts;
+            extraConfig =
+              mapHosts cfg.hosts
+              + "\n\n\n" +
+              mapKeys cfg.keys
+            ;
           };
         };
     };
