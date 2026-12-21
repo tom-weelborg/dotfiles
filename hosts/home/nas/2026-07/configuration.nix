@@ -111,8 +111,6 @@ in
     };
   };
 
-  users.users.root.openssh.authorizedKeys.keys = authorizedSshKeys;
-
   users.users.tom.openssh.authorizedKeys.keys = authorizedSshKeys;
 
   userConfig = {
@@ -217,9 +215,6 @@ in
           systemModule = {
             enable = true;
             openFirewall = true;
-            settings = {
-              PermitRootLogin = "prohibit-password";
-            };
           };
         };
       };
