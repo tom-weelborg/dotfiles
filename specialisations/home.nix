@@ -10,11 +10,6 @@
         };
       };
       communication = {
-        discord = {
-          systemModule = {
-            enable = overrideFunction true;
-          };
-        };
         signal = {
           systemModule = {
             enable = overrideFunction true;
