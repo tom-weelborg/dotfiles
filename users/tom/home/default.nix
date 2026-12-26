@@ -25,6 +25,15 @@
             };
           };
         };
+        communication = {
+          discord = {
+            userModule = {
+              ${username} = {
+                enable = true;
+              };
+            };
+          };
+        };
         cryptography = {
           age = {
             userModule = {
