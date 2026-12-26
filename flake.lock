@@ -117,19 +117,19 @@
         ]
       },
       "locked": {
-        "lastModified": 1795178962,
-        "narHash": "sha256-Qg3vjfhKcFXa65bIrw8/v59HBQJv+AAsI2z0WSseJGQ=",
+        "lastModified": 1797423811,
+        "narHash": "sha256-dTHceMSbx9tziELkCGEm9HjRjI6p+JQ5D2mgvd9cI5o=",
         "ref": "main",
-        "rev": "ee08142585ed20fe13dcb49db3e2d96b77f6dfe2",
-        "revCount": 92,
+        "rev": "6784d92dcfb1a9612158ad200ce4c1f3df6db63f",
+        "revCount": 96,
         "submodules": true,
         "type": "git",
-        "url": "ssh://git@github.com/ruumble-project/ruumble-client"
+        "url": "https://github.com/ruumble-project/ruumble-client"
       },
       "original": {
         "ref": "main",
         "type": "git",
-        "url": "ssh://git@github.com/ruumble-project/ruumble-client"
+        "url": "https://github.com/ruumble-project/ruumble-client"
       }
     },
     "sops-nix": {

@@ -20,7 +20,7 @@
     };
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     ruumble-client = {
-      url = "git+ssh://git@github.com/ruumble-project/ruumble-client?ref=main";
+      url = "git+https://github.com/ruumble-project/ruumble-client?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
