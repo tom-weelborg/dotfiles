@@ -85,6 +85,11 @@
           };
         };
       };
+      input-remapper = {
+        systemModule = {
+          enable = overrideFunction true;
+        };
+      };
       keepassxc = {
         systemModule = {
           enable = overrideFunction true;
