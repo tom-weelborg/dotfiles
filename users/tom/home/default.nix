@@ -128,6 +128,17 @@
               };
             };
           };
+          minecraft = {
+            client = {
+              prism-launcher = {
+                userModule = {
+                  ${username} = {
+                    enable = true;
+                  };
+                };
+              };
+            };
+          };
         };
         media = {
           makemkv = {
@@ -169,6 +180,7 @@
                   "spotify.desktop"
                   "discord.desktop"
                   "steam.desktop"
+                  "org.prismlauncher.PrismLauncher.desktop"
                   "io.github.edo9300.EDOPro.desktop"
                 ];
                 gnomeExtensions = with pkgs.gnomeExtensions; [
