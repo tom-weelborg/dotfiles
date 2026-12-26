@@ -253,7 +253,7 @@ in
         systemModule = {
           keyFile = "/var/lib/sops-nix/key.txt";
           sshKeyPaths = [
-            "/root/.ssh/github"
+            "/home/tom/.ssh/github"
           ];
           generateKey = true;
         };
