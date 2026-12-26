@@ -172,7 +172,7 @@
                   "org.keepassxc.KeePassXC.desktop"
                   "pinta.desktop"
                   "com.obsproject.Studio.desktop"
-                  "audacity.desktop"
+                  "org.audacityteam.Audacity.desktop"
                   "org.shotcut.Shotcut.desktop"
                   "md.obsidian.Obsidian.desktop"
                   "intellij-idea.desktop"
