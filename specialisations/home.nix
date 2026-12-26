@@ -69,6 +69,11 @@
             enable = overrideFunction true;
           };
         };
+        grand-theft-auto-v = {
+          systemModule = {
+            enable = overrideFunction true;
+          };
+        };
         sl = {
           systemModule = {
             enable = overrideFunction true;
