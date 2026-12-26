@@ -1,4 +1,4 @@
-{ config, overrideFunction, pkgs, userModules, ... }@inputs:
+{ config, overrideFunction, pkgs, ... }:
 let
   username = "tom";
 in
