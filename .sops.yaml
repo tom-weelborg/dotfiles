@@ -1,10 +1,12 @@
 keys:
   - &hosts:
+    - &home_desktop_2020_08 age1lekylsrmqwth3pe9pmfvag8x0arndtz77f84m43nwly2zryqys0qnjzqhp
     - &home_nas_2026_07 age10xfc3x9emwq4kqnhj6c368pgmn52aqs7cysd0tlal60um3lwd4es0dsdf2
   - &users:
     - &tom_work age1nkyh4wfs5mphsm8vn7sch24zpp7qgyvr8gv9urxj66t25qu7xalspyjuhs
 creation_rules:
   - key_groups:
     - age:
+      - *home_desktop_2020_08
       - *home_nas_2026_07
       - *tom_work
