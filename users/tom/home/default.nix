@@ -130,6 +130,13 @@
           };
         };
         gaming = {
+          faugus-launcher = {
+            userModule = {
+              ${username} = {
+                enable = true;
+              };
+            };
+          };
           mgba = {
             userModule = {
               ${username} = {
@@ -189,6 +196,7 @@
                   "spotify.desktop"
                   "discord.desktop"
                   "steam.desktop"
+                  "io.github.Faugus.faugus-launcher.desktop"
                   "org.prismlauncher.PrismLauncher.desktop"
                   "io.github.edo9300.EDOPro.desktop"
                 ];
