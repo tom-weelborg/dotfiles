@@ -43,10 +43,12 @@ let
                       inputs.home-manager.nixosModules.default
                       inputs.disko.nixosModules.disko
                       inputs.sops-nix.nixosModules.sops
+                      inputs.xremap-flake.nixosModules.default
                       host.config
                     ] ++ discoveredModules;
                     specialArgs = {
                       inherit
+                        inputs
                         readDirIfExists
                         mkModule
                         mkStandardModule

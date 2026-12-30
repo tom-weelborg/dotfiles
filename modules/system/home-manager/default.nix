@@ -1,4 +1,4 @@
-{ lib, mkModule, ... }@args:
+{ inputs, lib, mkModule, ... }@args:
 let
   enableOptionDescription = "home-manager";
 in
@@ -15,7 +15,12 @@ mkModule
       mkConfig = { cfg }:
         lib.mkIf cfg.enable
         {
-          home-manager.useGlobalPkgs = true;
+          home-manager = {
+            sharedModules = [
+              inputs.xremap-flake.homeManagerModules.default
+            ];
+            useGlobalPkgs = true;
+          };
         };
     };
     homeManagerModule = {
