@@ -173,6 +173,62 @@
             };
           };
         };
+        xremap = {
+          homeManagerModule = {
+            ${username} = {
+              enable = true;
+              config = {
+                keymap = [
+                  {
+                    name = "M1 - Autoclicker";
+                    remap = {
+                      KEY_F13 = {
+                        launch = [
+                          "${pkgs.writeShellScript "autoclicker-toggle" ''
+                            PIDFILE="/tmp/autoclicker.pid"
+
+                            if [ -f "$PIDFILE" ]; then
+                              kill "$(cat "$PIDFILE")" 2>/dev/null || true
+                              rm -f "$PIDFILE"
+                            else
+                              ${pkgs.coreutils}/bin/nohup \
+                                ${pkgs.writeShellScript "autoclicker" ''
+                                  while true; do
+                                    ${pkgs.ydotool}/bin/ydotool click 0xC0
+                                    ${pkgs.coreutils}/bin/sleep 0.001
+                                  done
+                                ''} >/dev/null 2>&1 &
+                              echo $! > "$PIDFILE"
+                            fi
+                          ''}"
+                        ];
+                      };
+                    };
+                  }
+                  {
+                    name = "M5 - F3+A";
+                    remap = {
+                      KEY_F17 = {
+                        launch = [
+                          "${pkgs.writeShellScript "f3-a" ''
+                            ${pkgs.ydotool}/bin/ydotool key 61:1 30:1 30:0 61:0
+                          ''}"
+                        ];
+                      };
+                    };
+                  }
+                ];
+              };
+            };
+          };
+        };
+        ydotool = {
+          userModule = {
+            ${username} = {
+              enable = true;
+            };
+          };
+        };
       };
       system = {
         desktop-environments = {
@@ -210,6 +266,13 @@
         };
         hardware = {
           razer = {
+            userModule = {
+              ${username} = {
+                enable = true;
+              };
+            };
+          };
+          uinput = {
             userModule = {
               ${username} = {
                 enable = true;

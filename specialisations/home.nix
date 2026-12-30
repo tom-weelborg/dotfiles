@@ -132,10 +132,20 @@
           enable = overrideFunction false;
         };
       };
+      ydotool = {
+        systemModule = {
+          enable = overrideFunction true;
+        };
+      };
     };
     system = {
       hardware = {
         razer = {
+          systemModule = {
+            enable = overrideFunction true;
+          };
+        };
+        uinput = {
           systemModule = {
             enable = overrideFunction true;
           };
