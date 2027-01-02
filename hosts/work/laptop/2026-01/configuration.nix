@@ -80,11 +80,6 @@ in
           };
         };
       };
-      home-manager = {
-        systemModule = {
-          enable = true;
-        };
-      };
       nix = {
         systemModule = {
           access-tokens-path = config.sops.secrets.access-tokens.path;

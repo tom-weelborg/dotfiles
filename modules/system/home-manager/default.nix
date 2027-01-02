@@ -10,10 +10,8 @@ mkModule
     ];
     systemModule = {
       options = {
-        enable = lib.mkEnableOption enableOptionDescription;
       };
       mkConfig = { cfg }:
-        lib.mkIf cfg.enable
         {
           home-manager = {
             sharedModules = [
