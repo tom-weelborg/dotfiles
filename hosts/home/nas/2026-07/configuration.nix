@@ -165,6 +165,15 @@ in
             systemModule = {
               enable = true;
               openFirewall = true;
+              hardwareAcceleration = {
+                type = "qsv";
+                device = "/dev/dri/renderD128";
+                requiredGraphicsPackages = [
+                  pkgs.intel-compute-runtime
+                  pkgs.intel-media-driver
+                  pkgs.vpl-gpu-rt
+                ];
+              };
             };
           };
         };
